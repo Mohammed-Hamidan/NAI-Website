@@ -1,0 +1,35 @@
+{
+  "name": "nia-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && node offline.mjs",
+    "build:cloudflare": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "test": "node qa.mjs",
+    "test:office": "node office-qa.mjs",
+    "test:responsive": "node responsive-qa.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^5.2.0",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.525.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "playwright-core": "^1.55",
+    "prettier": "^3",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.40",
+    "vite": "^7"
+  }
+}
