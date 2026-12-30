@@ -12,6 +12,9 @@ import {
   Monitor,
   BriefcaseBusiness,
   MapPin,
+  Facebook,
+  LayoutDashboard,
+  RotateCcw,
   BookOpen,
   CalendarDays,
   ArrowUpLeft,
@@ -63,18 +66,16 @@ const icons = [
   Monitor,
   BriefcaseBusiness,
 ];
-function Brand({ full = false }: { full?: boolean }) {
+function Brand() {
   return (
     <a className="brand" href="#/">
-      <span className={full ? "logo-full" : "logo-mark"}>
-        <img src={logo} alt={full ? "المعهد الوطني للإدارة" : ""} />
+      <span className="logo-mark">
+        <img src={logo} alt="" />
       </span>
-      {!full && (
-        <span>
-          المعهد الوطني للإدارة
-          <small lang="en">National Institute of Administration</small>
-        </span>
-      )}
+      <span>
+        المعهد الوطني للإدارة
+        <small lang="en">National Institute of Administration</small>
+      </span>
     </a>
   );
 }
@@ -220,7 +221,7 @@ function Home() {
               طلباتهم.
             </p>
             <div className="row">
-              <a className="btn gold" href="#/programs">
+              <a className="btn orange" href="#/programs">
                 تصفّح البرامج {arrow}
               </a>
               <a className="btn outline" href="#/track">
@@ -524,6 +525,56 @@ function Page({ path, query }: { path: string; query: string }) {
     </section>
   );
 }
+function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="footer-links">
+          <div className="footer-contact">
+            <Brand />
+            <a href={mapLink}>
+              <MapPin aria-hidden="true" />
+              {address}
+              <ArrowUpLeft aria-hidden="true" />
+            </a>
+            <a href={facebook}>
+              <Facebook aria-hidden="true" />
+              صفحة المعهد على فيسبوك
+              <ArrowUpLeft aria-hidden="true" />
+            </a>
+          </div>
+          <div>
+            <h2>روابط سريعة</h2>
+            <a href="#/programs">البرامج التدريبية</a>
+            <a href="#/calendar">التقويم التدريبي</a>
+            <a href="#/study">الدراسة بالمعهد</a>
+            <a href="#/news">الأخبار والإعلانات</a>
+          </div>
+          <div>
+            <h2>خدمات المستفيدين</h2>
+            <a href="#/account">لوحة المستفيد</a>
+            <a href="#/track">متابعة طلب</a>
+            <a href="#/verify">التحقق من شهادة</a>
+            <a href="#/contact">تواصل معنا</a>
+          </div>
+        </div>
+        <div className="footer-base">
+          <small>© {new Date().getFullYear()} المعهد الوطني للإدارة</small>
+          <div>
+            <a href="#/admin">
+              <LayoutDashboard aria-hidden="true" />
+              مساحة العرض
+            </a>
+            <button type="button" onClick={reset}>
+              <RotateCcw aria-hidden="true" />
+              إعادة ضبط العرض
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
 function App() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -546,25 +597,7 @@ function App() {
           query={q ? "?" + q : ""}
         />
       </main>
-      <footer>
-        <div className="wrap between">
-          <Brand full />
-          <div>
-            <Contact />
-          </div>
-          <div>
-            <a href="#/account">لوحة المستفيد</a>
-            <br />
-            <a href="#/verify">التحقق من شهادة</a>
-            <br />
-            <a href="#/admin">مساحة العرض {arrow}</a>
-            <br />
-            <button className="plain" onClick={reset}>
-              إعادة ضبط العرض
-            </button>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

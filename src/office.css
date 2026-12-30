@@ -46,7 +46,7 @@ dialog .services {
   margin: 0 12px 8px;
 }
 .rail h2 svg {
-  color: var(--yellow);
+  color: var(--orange);
   margin-left: 4px;
 }
 .rail small {
@@ -72,7 +72,7 @@ dialog .services {
   background: #ffffff1a;
 }
 .rail a[aria-current] {
-  background: var(--yellow);
+  background: var(--orange);
   color: #14343a;
 }
 .rail-toggle {
@@ -166,8 +166,8 @@ main h1,
   height: 46px;
 }
 .stats a:nth-child(2) i {
-  background: var(--yellow-soft);
-  color: #a96a00;
+  background: var(--orange-soft);
+  color: #be500d;
 }
 .stats a:nth-child(4) i {
   background: #e6edf5;
@@ -348,7 +348,7 @@ main h1,
   color: #d6efe9;
 }
 .welcome .row {
-  color: #ffdf87;
+  color: var(--orange-light);
 }
 .request-card {
   margin-bottom: 16px;
@@ -390,7 +390,7 @@ main h1,
 }
 .certificate {
   background: white;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--orange);
   outline: 1px solid var(--teal);
   outline-offset: -10px;
   text-align: center;
@@ -488,7 +488,7 @@ main h1,
     font-size: 16px;
   }
   .rail-toggle svg:first-child {
-    color: var(--yellow);
+    color: var(--orange);
   }
   .rail-toggle svg:last-child {
     margin-inline-start: auto;
@@ -606,7 +606,7 @@ main h1,
   }
   .calendar button.event {
     border-bottom: 0;
-    box-shadow: inset 0 -3px var(--yellow);
+    box-shadow: inset 0 -3px var(--orange);
   }
   .rail {
     padding: 8px;

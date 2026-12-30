@@ -100,7 +100,7 @@ function Overview() {
   );
   let progress = 0;
   const colors = [
-    "var(--yellow)",
+    "var(--orange)",
     "var(--approved)",
     "var(--revision)",
     "var(--red)",

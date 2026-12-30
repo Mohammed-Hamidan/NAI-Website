@@ -4,9 +4,10 @@
 :root {
   --deep: #073f45;
   --teal: #006b65;
-  --yellow: #ffcc42;
-  --yellow-soft: #fff5cf;
-  --yellow-ink: #765000;
+  --orange: #EE8137;
+  --orange-light: #ffb981;
+  --orange-soft: #fff0e5;
+  --orange-ink: #923d0c;
   --red: #ff6268;
   --red-soft: #ffedef;
   --red-ink: #bd2842;
@@ -142,8 +143,8 @@ header {
   margin: 0;
 }
 .bar {
-  background: var(--yellow-soft);
-  color: var(--yellow-ink);
+  background: var(--orange-soft);
+  color: var(--orange-ink);
   text-align: center;
   padding-inline: 8px;
   justify-content: center;
@@ -179,8 +180,7 @@ header {
   letter-spacing: 0.24px;
 }
 /* Frame the supplied 560px square JPEG without stretching its artwork. */
-.logo-mark,
-.logo-full {
+.logo-mark {
   position: relative;
   overflow: hidden;
   flex: none;
@@ -199,16 +199,6 @@ header {
   width: 243.478%;
   left: -73%;
   top: -68%;
-}
-.logo-full {
-  width: 174px;
-  aspect-ratio: 360 / 330;
-  border-radius: 12px;
-}
-.logo-full img {
-  width: 155.556%;
-  left: -27.778%;
-  top: -36%;
 }
 nav {
   gap: clamp(16px, calc(5vw - 42px), 36px);
@@ -238,7 +228,7 @@ header > .btn {
 }
 nav a[aria-current] {
   color: var(--teal);
-  box-shadow: 0 3px var(--yellow);
+  box-shadow: 0 3px var(--orange);
 }
 .menu {
   display: none;
@@ -289,7 +279,7 @@ nav a[aria-current] {
   z-index: 1;
 }
 .eyebrow {
-  color: #ffdc77;
+  color: var(--orange-light);
   font-weight: 600;
   font-size: 17px;
 }
@@ -297,7 +287,7 @@ nav a[aria-current] {
   content: "";
   width: 36px;
   height: 2px;
-  background: var(--yellow);
+  background: var(--orange);
 }
 .hero h1 {
   color: white;
@@ -311,12 +301,12 @@ nav a[aria-current] {
   max-width: 475px;
   margin-bottom: 27px;
 }
-.gold {
-  background: var(--yellow);
+.orange {
+  background: var(--orange);
   color: #112f31;
 }
-.gold:hover {
-  background: #ffdc74;
+.orange:hover {
+  background: #ff9e58;
   color: var(--deep);
 }
 .outline {
@@ -383,8 +373,8 @@ i svg {
 }
 .choices a + a i,
 .card:nth-child(2) i {
-  background: var(--yellow-soft);
-  color: #a96a00;
+  background: var(--orange-soft);
+  color: #be500d;
 }
 .choices strong,
 .choices span {
@@ -464,7 +454,7 @@ i svg {
 .study > svg {
   width: 50px;
   height: 50px;
-  color: var(--yellow);
+  color: var(--orange);
 }
 .study a {
   color: white;
@@ -473,7 +463,8 @@ i svg {
   border-radius: 10px;
 }
 .study a:hover {
-  color: var(--yellow);
+  border-color: var(--orange);
+  color: var(--orange-light);
 }
 .item {
   justify-content: start;
@@ -487,20 +478,132 @@ i svg {
 }
 footer {
   background: var(--deep);
-  padding: 45px 0;
+  color: #d8e9e8;
 }
-footer .brand,
-footer p,
-footer a,
-footer .plain {
+.footer-links {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  padding-block: 44px 32px;
+}
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+footer h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
   color: white;
+  margin-bottom: 12px;
 }
-footer p {
-  margin: 0;
+footer h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  background: var(--orange);
+  border-radius: 2px;
 }
-footer a:hover,
-footer button:hover {
-  color: var(--yellow);
+footer :is(a, button) {
+  color: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  justify-content: start;
+  text-align: start;
+}
+footer .brand {
+  color: white;
+  margin-bottom: 18px;
+}
+footer .logo-mark {
+  border: 6px solid white;
+  border-radius: 10px;
+}
+.footer-contact svg {
+  color: var(--orange-light);
+  width: 18px;
+}
+.footer-contact svg:last-child {
+  color: inherit;
+  width: 15px;
+}
+.footer-base,
+.footer-base div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-base {
+  border-top: 1px solid #ffffff36;
+  padding-block: 14px;
+  color: #bcd7d5;
+}
+.footer-base :is(a, button, small) {
+  color: inherit;
+  font-size: 14px;
+  gap: 7px;
+}
+.footer-base svg {
+  width: 16px;
+}
+.footer-base button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+footer :is(a, button):hover {
+  color: var(--orange-light);
+}
+footer :focus-visible {
+  outline-color: var(--orange-light);
+}
+@media (min-width: 740px) and (max-width: 950px) {
+  .footer-links {
+    grid-template-columns: 1.65fr 1fr 1fr;
+    gap: 18px;
+  }
+  footer .brand {
+    font-size: 19px;
+  }
+  footer h2 {
+    font-size: 17px;
+  }
+}
+@media (width < 740px) {
+  .footer-links {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 22px 14px;
+    padding-block: 30px 20px;
+  }
+  .footer-contact {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #ffffff36;
+    padding-bottom: 16px;
+  }
+  footer .brand {
+    margin-bottom: 8px;
+  }
+  footer h2 {
+    font-size: clamp(15px, 4.4vw, 16px);
+    margin-bottom: 4px;
+    gap: 7px;
+  }
+  footer a {
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .footer-base {
+    flex-direction: column-reverse;
+    padding-block: 8px 18px;
+    gap: 6px;
+  }
+  .footer-base div {
+    gap: 16px;
+  }
 }
 main {
   min-height: 68vh;
@@ -569,9 +672,9 @@ main {
 }
 .status[data-status="0"],
 .tag.pending {
-  --dot: var(--yellow);
-  color: var(--yellow-ink);
-  background: var(--yellow-soft);
+  --dot: var(--orange);
+  color: var(--orange-ink);
+  background: var(--orange-soft);
 }
 .status[data-status="2"] {
   --dot: var(--revision);
@@ -633,12 +736,12 @@ label select {
   text-overflow: ellipsis;
 }
 .notice {
-  background: #fff8df;
-  color: var(--yellow-ink);
+  background: var(--orange-soft);
+  color: var(--orange-ink);
   font-size: 16px;
   padding: 12px 18px;
   border: 0;
-  border-inline-start: 4px solid var(--yellow);
+  border-inline-start: 4px solid var(--orange);
 }
 .steps span {
   display: flex;
@@ -1046,30 +1149,6 @@ dialog a {
   }
   .prose .row {
     gap: 6px;
-  }
-  footer .between {
-    gap: 24px;
-    flex-direction: column;
-    align-items: start;
-  }
-  footer .logo-full {
-    width: 132px;
-  }
-  footer .between > div:last-child {
-    width: 100%;
-    padding-top: 14px;
-    border-top: 1px solid #ffffff40;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  footer .between > div:last-child br {
-    display: none;
-  }
-  footer .between > div:last-child :is(a, button) {
-    justify-content: start;
-    font-size: 14px;
-    padding: 0;
   }
   .find button {
     white-space: nowrap;

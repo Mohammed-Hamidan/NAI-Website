@@ -8,6 +8,7 @@ const browser = await chromium.launch({
 try {
   const dir = "docs/screenshots/";
   const capture = process.argv.includes("--screenshots");
+  const screenshotStyle = ".bar, .notice { display: none !important; }";
   if (capture) mkdirSync(dir, { recursive: true });
   for (const width of [1440, 390, 360, 768]) {
     const p = await browser.newPage({
@@ -59,6 +60,7 @@ try {
       if (capture && [1440, 390].includes(width))
         await p.screenshot({
           path: dir + name + "-" + width + ".png",
+          style: screenshotStyle,
           fullPage: true,
         });
       console.log(width, name);
@@ -95,7 +97,8 @@ try {
       await hero.boundingBox(),
     );
     await shot("home");
-    if (capture && width === 768) await p.screenshot({ path: "tablet.png" });
+    if (capture && width === 768)
+      await p.screenshot({ path: "tablet.png", style: screenshotStyle });
     if (process.argv.includes("--quick")) continue;
     if (width < 1100) {
       await p.getByRole("button", { name: "القائمة", exact: true }).click();
